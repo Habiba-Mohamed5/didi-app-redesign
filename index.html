@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DiDi Ride - UI/UX redesign prototype</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <aside class="notes">
+      <h1>DiDi Ride, redesigned</h1>
+      <p class="lede">A coded prototype of the booking flow. Five screens, one thumb, no dead ends.</p>
+
+      <h2>What changed and why</h2>
+      <ol class="rationale">
+        <li><strong>Search before map.</strong> The destination field sits at the top of the home screen. DiDi's original puts search behind a bar at the bottom, which costs a tap for the one thing every ride starts with.</li>
+        <li><strong>Two saved places, always visible.</strong> Home and Work cover most trips, so they are one tap from launch.</li>
+        <li><strong>Fare and time on the option card.</strong> Price, arrival estimate and car type in one row, so the choice is made without opening a details sheet.</li>
+        <li><strong>Safety in the matching screen.</strong> The driver card carries plate, rating and a share-trip action before the car moves, not buried in a menu.</li>
+        <li><strong>Receipt that explains the price.</strong> Base, distance, time and any surcharge are itemised, because "why was this 34 and not 28" is the top support question in every ride app.</li>
+      </ol>
+
+      <h2>Flow</h2>
+      <p class="flow">Home → Choose ride → Matching → In ride → Receipt</p>
+
+      <p class="hint">Click inside the phone to move through the flow. Everything here is HTML, CSS and about 90 lines of JavaScript. This is a coded prototype, not a Figma file - the screens are real, clickable and inspectable in a browser.</p>
+    </aside>
+
+    <main class="device-wrap">
+      <div class="device">
+        <div class="notch"></div>
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">●●● ⌁ ▮</span>
+        </div>
+        <div class="app" id="app">
+
+          <!-- 1. Home -->
+          <section class="screen is-active" data-screen="home">
+            <header class="screen-head">
+              <div class="avatar">H</div>
+              <div class="greeting">
+                <span class="muted">Good morning</span>
+                <strong>Habiba</strong>
+              </div>
+              <button class="icon-btn" aria-label="Safety"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/></svg></button>
+            </header>
+
+            <div class="search">
+              <span class="dot dot-green"></span>
+              <input type="text" value="Where to?" readonly />
+              <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span>
+            </div>
+
+            <div class="saved">
+              <button class="chip"><span class="chip-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Home<span class="muted">12 min</span></button>
+              <button class="chip"><span class="chip-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></span>Work<span class="muted">24 min</span></button>
+            </div>
+
+            <div class="map map-home">
+              <div class="map-grid"></div>
+              <div class="pin pin-a"></div>
+              <div class="pin pin-b"></div>
+              <div class="route"></div>
+              <div class="map-caption">Cairo · 28°C · light traffic</div>
+            </div>
+
+            <div class="sheet">
+              <div class="sheet-grab"></div>
+              <h3>Ride now</h3>
+              <div class="row">
+                <div class="row-main">
+                  <strong>DiDi Express</strong>
+                  <span class="muted">4 min away · arrives 9:47</span>
+                </div>
+                <div class="row-price">EGP 34</div>
+              </div>
+              <button class="primary" data-go="options">Choose a ride</button>
+            </div>
+          </section>
+
+          <!-- 2. Options -->
+          <section class="screen" data-screen="options">
+            <header class="screen-head">
+              <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+              <div class="greeting">
+                <span class="muted">To</span>
+                <strong>Zamalek, 26 July St</strong>
+              </div>
+            </header>
+
+            <div class="map map-options">
+              <div class="map-grid"></div>
+              <div class="route"></div>
+              <div class="pin pin-a"></div>
+              <div class="pin pin-b"></div>
+              <div class="eta-badge">18 min · 7.4 km</div>
+            </div>
+
+            <div class="sheet sheet-tall">
+              <div class="sheet-grab"></div>
+              <div class="options">
+                <button class="option is-selected">
+                  <span class="car">E</span>
+                  <span class="option-main"><strong>Express</strong><span class="muted">4 min away</span></span>
+                  <span class="option-price">EGP 34</span>
+                </button>
+                <button class="option">
+                  <span class="car">C</span>
+                  <span class="option-main"><strong>Comfort</strong><span class="muted">6 min away</span></span>
+                  <span class="option-price">EGP 47</span>
+                </button>
+                <button class="option">
+                  <span class="car">XL</span>
+                  <span class="option-main"><strong>XL · 6 seats</strong><span class="muted">9 min away</span></span>
+                  <span class="option-price">EGP 62</span>
+                </button>
+              </div>
+              <div class="pay-row">
+                <span class="muted">Paying with</span>
+                <strong>Cash</strong>
+                <span class="muted">· change</span>
+              </div>
+              <button class="primary" data-go="matching">Confirm Express · EGP 34</button>
+            </div>
+          </section>
+
+          <!-- 3. Matching -->
+          <section class="screen" data-screen="matching">
+            <div class="map map-full">
+              <div class="map-grid"></div>
+              <div class="route route-faint"></div>
+              <div class="pin pin-a"></div>
+              <div class="pin pin-b"></div>
+              <div class="pulse"></div>
+            </div>
+            <div class="sheet sheet-tall">
+              <div class="sheet-grab"></div>
+              <h3>Finding your driver</h3>
+              <p class="muted">Usually under 30 seconds in Zamalek.</p>
+              <div class="driver-card">
+                <div class="driver-avatar">A</div>
+                <div class="driver-main">
+                  <strong>Ahmed M.</strong>
+                  <span class="muted">4.9 ★ · 2,340 trips</span>
+                </div>
+                <div class="plate">س ط ع 4821</div>
+              </div>
+              <div class="safety-row">
+                <button class="ghost">Share trip</button>
+                <button class="ghost">Call driver</button>
+              </div>
+              <button class="primary" data-go="ride">Driver on the way · 4 min</button>
+            </div>
+          </section>
+
+          <!-- 4. In ride -->
+          <section class="screen" data-screen="ride">
+            <div class="map map-full">
+              <div class="map-grid"></div>
+              <div class="route"></div>
+              <div class="pin pin-b"></div>
+              <div class="car-marker"></div>
+            </div>
+            <div class="sheet">
+              <div class="sheet-grab"></div>
+              <div class="ride-head">
+                <div>
+                  <span class="muted">Arriving in</span>
+                  <strong class="big">11 min</strong>
+                </div>
+                <div class="trip-fare">
+                  <span class="muted">Fare</span>
+                  <strong>EGP 34</strong>
+                </div>
+              </div>
+              <div class="progress"><span style="width: 62%"></span></div>
+              <div class="row">
+                <div class="driver-avatar small">A</div>
+                <div class="row-main">
+                  <strong>Ahmed M. · Express</strong>
+                  <span class="muted">س ط ع 4821 · Toyota Corolla</span>
+                </div>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h3l2 5-2 2a12 12 0 005 5l2-2 5 2v3a2 2 0 01-2 2A17 17 0 014 5a2 2 0 012-2z"/></svg></button>
+              </div>
+              <button class="ghost wide" data-go="receipt">Simulate arrival</button>
+            </div>
+          </section>
+
+          <!-- 5. Receipt -->
+          <section class="screen" data-screen="receipt">
+            <header class="screen-head">
+              <div class="greeting">
+                <span class="muted">Trip complete</span>
+                <strong>Zamalek, 26 July St</strong>
+              </div>
+            </header>
+            <div class="sheet sheet-tall">
+              <div class="receipt-total">
+                <span class="muted">Total</span>
+                <strong class="big">EGP 34.00</strong>
+                <span class="muted">Cash · 9:47 → 10:05 · 7.4 km</span>
+              </div>
+              <ul class="breakdown">
+                <li><span>Base fare</span><span>EGP 8.00</span></li>
+                <li><span>Distance · 7.4 km</span><span>EGP 17.00</span></li>
+                <li><span>Time · 18 min</span><span>EGP 7.00</span></li>
+                <li><span>Night surcharge</span><span>EGP 2.00</span></li>
+                <li class="breakdown-total"><span>Charged</span><span>EGP 34.00</span></li>
+              </ul>
+              <div class="rating">
+                <span class="muted">Rate Ahmed</span>
+                <div class="stars">
+                  <button>★</button><button>★</button><button>★</button><button>★</button><button>★</button>
+                </div>
+              </div>
+              <button class="primary" data-go="home">Done</button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="tabbar">
+          <button class="tab is-active">Ride</button>
+          <button class="tab">Food</button>
+          <button class="tab">Courier</button>
+          <button class="tab">Account</button>
+        </nav>
+        <div class="home-bar"></div>
+      </div>
+      <div class="flow-rail" id="flowRail">
+        <button class="rail-dot is-active" data-go="home">1</button>
+        <button class="rail-dot" data-go="options">2</button>
+        <button class="rail-dot" data-go="matching">3</button>
+        <button class="rail-dot" data-go="ride">4</button>
+        <button class="rail-dot" data-go="receipt">5</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
