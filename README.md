@@ -1,4 +1,4 @@
-# DiDi App Redesign
+# RideFlow
 
 A clickable prototype of the DiDi rider booking flow, built in plain HTML, CSS and
 JavaScript. Five screens: home, ride options, matching, in-ride, receipt.
