@@ -1,7 +1,9 @@
 # RideFlow
 
-A clickable prototype of the DiDi rider booking flow, built in plain HTML, CSS and
-JavaScript. Five screens: home, ride options, matching, in-ride, receipt.
+A clickable prototype of a ride-hailing booking flow, built in plain HTML, CSS and
+JavaScript. Five screens: home, ride options, matching, in-ride, receipt. It began
+as a redesign study of the DiDi app; the layout, type, colour and interactions here
+are original.
 
 This is **a coded prototype, not a Figma file**. There is no design-tool source
 behind it. The screens are real DOM you can open, click and inspect in a browser,
